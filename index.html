@@ -11,7 +11,7 @@
   <meta property="og:description" content="Dengan Sunnah Membuat Ibadah Lebih Berkah — Portal informasi resmi KBIHU Subulussalam Palembang." />
   <meta property="og:image" content="assets/logo-subulussalam.jpg" />
 
-  <link rel="icon" type="image/jpg" href="assets/logo-subulussalam.jpg" />
+  <link rel="icon" type="image/jpeg" href="assets/logo-subulussalam.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -115,6 +115,13 @@
     .brand-title { font-weight: 800; font-size: 1.02rem; line-height: 1.15; }
     .brand-sub { font-size: 0.74rem; color: var(--muted); font-weight: 600; }
 
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
     .nav-links {
       display: flex;
       align-items: center;
@@ -126,6 +133,32 @@
 
     .nav-links a { color: var(--ink); }
     .nav-links a:hover { color: var(--emerald); }
+
+    /* Mode Switcher */
+    .view-switcher {
+      display: inline-flex;
+      gap: 3px;
+      background: var(--emerald-soft);
+      padding: 3px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .view-btn {
+      border: 0;
+      background: transparent;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--emerald-dark);
+    }
+
+    .view-btn.active {
+      background: var(--emerald);
+      color: var(--white);
+    }
 
     .btn {
       display: inline-flex;
@@ -640,11 +673,35 @@
       align-items: center;
     }
 
+    /* Forced Mobile Frame */
+    body.view-mobile { background: #DCE4E0; }
+    body.view-mobile header,
+    body.view-mobile section,
+    body.view-mobile footer {
+      max-width: 440px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    body.view-mobile .hero-card,
+    body.view-mobile .profile-grid,
+    body.view-mobile .contact-box { grid-template-columns: 1fr; }
+    body.view-mobile .hero-card { padding: 26px 20px; }
+    body.view-mobile .org-grid { grid-template-columns: 1fr; }
+    body.view-mobile .org-name { white-space: normal; overflow: visible; text-overflow: clip; }
+
+    /* Forced Web / Desktop Frame */
+    body.view-desktop { min-width: 1080px; }
+    body.view-desktop .hero-card { grid-template-columns: 1.25fr 0.75fr; }
+    body.view-desktop .profile-grid,
+    body.view-desktop .contact-box { grid-template-columns: 1fr 1fr; }
+
     @media (max-width: 920px) {
-      .hero-card, .profile-grid, .contact-box { grid-template-columns: 1fr; }
-      .hero-card { padding: 30px 24px; }
-      .menu-toggle { display: inline-flex; }
-      .nav-links {
+      body:not(.view-desktop) .hero-card,
+      body:not(.view-desktop) .profile-grid,
+      body:not(.view-desktop) .contact-box { grid-template-columns: 1fr; }
+      body:not(.view-desktop) .hero-card { padding: 30px 24px; }
+      body:not(.view-desktop) .menu-toggle { display: inline-flex; }
+      body:not(.view-desktop) .nav-links {
         display: none;
         position: absolute;
         top: 100%;
@@ -656,12 +713,12 @@
         padding: 16px 20px;
         border-bottom: 1px solid var(--border);
       }
-      .nav-links.open { display: flex; }
+      body:not(.view-desktop) .nav-links.open { display: flex; }
     }
 
     @media (max-width: 560px) {
-      .org-grid { grid-template-columns: 1fr; }
-      .org-name {
+      body:not(.view-desktop) .org-grid { grid-template-columns: 1fr; }
+      body:not(.view-desktop) .org-name {
         white-space: normal;
         overflow: visible;
         text-overflow: clip;
@@ -703,17 +760,25 @@
         </div>
       </a>
 
-      <button type="button" class="menu-toggle" onclick="toggleMenu()">Menu</button>
+      <div class="nav-right">
+        <div class="view-switcher" role="group" aria-label="Mode tampilan">
+          <button type="button" class="view-btn active" data-view="auto">Auto</button>
+          <button type="button" class="view-btn" data-view="mobile">Mobile</button>
+          <button type="button" class="view-btn" data-view="desktop">Web</button>
+        </div>
 
-      <nav class="nav-links" id="navLinks">
-        <a href="#profil" onclick="closeMenu()">Profil &amp; Misi</a>
-        <a href="#pengurus" onclick="closeMenu()">Pengurus</a>
-        <a href="#jadwal" onclick="closeMenu()">Jadwal</a>
-        <a href="#galeri" onclick="closeMenu()">Kegiatan</a>
-        <a href="#pendaftaran" onclick="closeMenu()">Pendaftaran</a>
-        <a href="#kontak" onclick="closeMenu()">Kontak</a>
-        <a href="#form-wa" class="btn btn-primary" onclick="closeMenu()">Daftar WA</a>
-      </nav>
+        <button type="button" class="menu-toggle" onclick="toggleMenu()">Menu</button>
+
+        <nav class="nav-links" id="navLinks">
+          <a href="#profil" onclick="closeMenu()">Profil &amp; Misi</a>
+          <a href="#pengurus" onclick="closeMenu()">Pengurus</a>
+          <a href="#jadwal" onclick="closeMenu()">Jadwal</a>
+          <a href="#galeri" onclick="closeMenu()">Kegiatan</a>
+          <a href="#pendaftaran" onclick="closeMenu()">Pendaftaran</a>
+          <a href="#kontak" onclick="closeMenu()">Kontak</a>
+          <a href="#form-wa" class="btn btn-primary" onclick="closeMenu()">Daftar WA</a>
+        </nav>
+      </div>
     </div>
   </header>
 
@@ -821,55 +886,55 @@
 
       <div class="org-grid">
         <article class="org-card">
-          <img class="org-photo" src="assets/pengurus-pembina.jpg" alt="Ust. H. Erlan Agusrijaya, M. Pd" onerror="this.src='assets/logo-subulussalam.png'" />
+          <img class="org-photo" src="assets/pengurus-pembina.jpg" alt="Ust. H. Erlan Agusrijaya, M. Pd" onerror="this.src='assets/logo-subulussalam.jpg'" />
           <div class="org-role">Pembina KBIHU Subulussalam</div>
           <div class="org-name" title="Ust. H. Erlan Agusrijaya, M. Pd">Ust. H. Erlan Agusrijaya, M. Pd</div>
           <div class="org-note">Pembinaan syar’i dan arah kebijakan lembaga.</div>
         </article>
         <article class="org-card">
-          <img class="org-photo" src="assets/pengurus-ketua.jpg" alt="H. Ipan" onerror="this.src='assets/logo-subulussalam.png'" />
+          <img class="org-photo" src="assets/pengurus-ketua.jpg" alt="H. Ipan" onerror="this.src='assets/logo-subulussalam.jpg'" />
           <div class="org-role">Ketua</div>
           <div class="org-name" title="H. Ipan">H. Ipan</div>
           <div class="org-note">Penanggung jawab utama operasional &amp; bimbingan.</div>
         </article>
         <article class="org-card">
-          <img class="org-photo" src="assets/pengurus-sekretaris.jpg" alt="Joko Hermawan, ST" onerror="this.src='assets/logo-subulussalam.png'" />
+          <img class="org-photo" src="assets/pengurus-sekretaris.jpg" alt="Joko Hermawan, ST" onerror="this.src='assets/logo-subulussalam.jpg'" />
           <div class="org-role">Sekretaris</div>
           <div class="org-name" title="Joko Hermawan, ST">Joko Hermawan, ST</div>
           <div class="org-note">Administrasi, persuratan, dan pendataan jamaah.</div>
         </article>
         <article class="org-card">
-          <img class="org-photo" src="assets/pengurus-bendahara.jpg" alt="Ahmad Andriansyah" onerror="this.src='assets/logo-subulussalam.png'" />
+          <img class="org-photo" src="assets/pengurus-bendahara.jpg" alt="Ahmad Andriansyah" onerror="this.src='assets/logo-subulussalam.jpg'" />
           <div class="org-role">Bendahara</div>
           <div class="org-name" title="Ahmad Andriansyah">Ahmad Andriansyah</div>
           <div class="org-note">Pengelolaan keuangan kegiatan &amp; pelaporan.</div>
         </article>
         <article class="org-card">
-          <img class="org-photo" src="assets/pengurus-kesehatan.jpg" alt="M. Yusuf Kurniawan" onerror="this.src='assets/logo-subulussalam.png'" />
+          <img class="org-photo" src="assets/pengurus-kesehatan.jpg" alt="M. Yusuf Kurniawan" onerror="this.src='assets/logo-subulussalam.jpg'" />
           <div class="org-role">Koordinator Kesehatan Jamaah Haji</div>
           <div class="org-name" title="M. Yusuf Kurniawan">M. Yusuf Kurniawan</div>
           <div class="org-note">Pendampingan kesehatan &amp; kesiapan fisik jamaah.</div>
         </article>
         <article class="org-card">
-          <img class="org-photo" src="assets/pengurus-manasik.jpg" alt="Agust P Ikhwanuddin, ST" onerror="this.src='assets/logo-subulussalam.png'" />
+          <img class="org-photo" src="assets/pengurus-manasik.jpg" alt="Agust P Ikhwanuddin, ST" onerror="this.src='assets/logo-subulussalam.jpg'" />
           <div class="org-role">Koordinator Manasik</div>
           <div class="org-name" title="Agust P Ikhwanuddin, ST">Agust P Ikhwanuddin, ST</div>
           <div class="org-note">Materi, pembekalan, dan simulasi manasik.</div>
         </article>
         <article class="org-card">
-          <img class="org-photo" src="assets/pengurus-forum.jpg" alt="Dr. Supriadi, SE., M.Si" onerror="this.src='assets/logo-subulussalam.png'" />
+          <img class="org-photo" src="assets/pengurus-forum.jpg" alt="Dr. Supriadi, SE., M.Si" onerror="this.src='assets/logo-subulussalam.jpg'" />
           <div class="org-role">Forum Komunikasi KBIHU</div>
           <div class="org-name" title="Dr. Supriadi, SE., M.Si">Dr. Supriadi, SE., M.Si</div>
           <div class="org-note">Koordinasi antarlembaga &amp; forum komunikasi.</div>
         </article>
         <article class="org-card">
-          <img class="org-photo" src="assets/pengurus-media.jpg" alt="Muhammad Shobirin, SE" onerror="this.src='assets/logo-subulussalam.png'" />
+          <img class="org-photo" src="assets/pengurus-media.jpg" alt="Muhammad Shobirin, SE" onerror="this.src='assets/logo-subulussalam.jpg'" />
           <div class="org-role">Koordinator Marketing &amp; Media</div>
           <div class="org-name" title="Muhammad Shobirin, SE">Muhammad Shobirin, SE</div>
           <div class="org-note">Publikasi, informasi digital, dan kanal resmi.</div>
         </article>
         <article class="org-card">
-          <img class="org-photo" src="assets/pengurus-humas.jpg" alt="Azwar Hukman" onerror="this.src='assets/logo-subulussalam.png'" />
+          <img class="org-photo" src="assets/pengurus-humas.jpg" alt="Azwar Hukman" onerror="this.src='assets/logo-subulussalam.jpg'" />
           <div class="org-role">Koordinator Humas</div>
           <div class="org-name" title="Azwar Hukman">Azwar Hukman</div>
           <div class="org-note">Hubungan masyarakat &amp; komunikasi jamaah.</div>
@@ -1150,7 +1215,7 @@
       const grid = document.getElementById('galleryGrid');
       grid.innerHTML = galeriData.map((g, i) => `
         <article class="gallery-card" onclick="bukaLightbox(${i})">
-          <img src="${g.src}" alt="${g.judul}" onerror="this.src='assets/hero-manasik.jpg'" />
+          <img src="${g.src}" alt="${g.judul}" onerror="this.src='assets/logo-subulussalam.jpg'" />
           <div class="gallery-caption">
             <strong>${g.judul}</strong>
             <span>${g.ket}</span>
@@ -1192,6 +1257,17 @@
         renderJadwal(btn.dataset.filter);
       });
     });
+
+    const viewButtons = document.querySelectorAll('.view-btn');
+    function setViewMode(mode) {
+      document.body.classList.remove('view-mobile', 'view-desktop');
+      if (mode === 'mobile') document.body.classList.add('view-mobile');
+      if (mode === 'desktop') document.body.classList.add('view-desktop');
+      viewButtons.forEach((b) => b.classList.toggle('active', b.dataset.view === mode));
+      try { localStorage.setItem('subulussalam_view', mode); } catch (_) {}
+    }
+    viewButtons.forEach((btn) => btn.addEventListener('click', () => setViewMode(btn.dataset.view)));
+    try { setViewMode(localStorage.getItem('subulussalam_view') || 'auto'); } catch (_) {}
 
     function kirimWa(e) {
       e.preventDefault();
