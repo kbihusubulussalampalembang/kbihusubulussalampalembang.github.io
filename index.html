@@ -1,1 +1,1188 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KBIHU Subulussalam Palembang — Bimbingan Haji &amp; Umrah Resmi</title>
+  <meta name="description" content="Portal informasi resmi KBIHU Subulussalam Palembang: profil, susunan pengurus, jadwal manasik, kegiatan, info pendaftaran, alamat, maps, dan media sosial." />
 
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="KBIHU Subulussalam Palembang" />
+  <meta property="og:description" content="Pusat informasi resmi jemaah: profil, pengurus, jadwal manasik, pendaftaran, dan kontak sekretariat Palembang." />
+  <meta property="og:image" content="assets/og-subulussalam.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --emerald: #0F5132;
+      --emerald-dark: #093521;
+      --emerald-soft: #E9F5EE;
+      --gold: #C59B27;
+      --gold-soft: #FBF4DF;
+      --ink: #102027;
+      --muted: #52606D;
+      --bg: #F6F8F7;
+      --white: #FFFFFF;
+      --border: #DCE5E0;
+      --radius: 16px;
+      --shadow: 0 12px 32px rgba(9, 53, 33, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+
+    a { color: var(--emerald); text-decoration: none; }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Topbar */
+    .topbar {
+      background: var(--emerald-dark);
+      color: #E6F2EC;
+      font-size: 0.82rem;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(197, 155, 39, 0.35);
+    }
+
+    .topbar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .topbar .gold { color: #F5D77F; font-weight: 600; }
+
+    .pill-time {
+      background: rgba(255, 255, 255, 0.12);
+      padding: 2px 12px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--ink);
+      flex-shrink: 0;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background: var(--emerald-soft);
+    }
+
+    .brand-title { font-weight: 800; font-size: 1.02rem; line-height: 1.15; }
+    .brand-sub { font-size: 0.74rem; color: var(--muted); font-weight: 600; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a { color: var(--ink); }
+    .nav-links a:hover { color: var(--emerald); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+
+    .btn-primary {
+      background: var(--emerald);
+      color: var(--white);
+      box-shadow: 0 8px 20px rgba(15, 81, 50, 0.2);
+    }
+
+    .btn-gold { background: var(--gold); color: #161616; }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--white);
+      border-color: rgba(255, 255, 255, 0.32);
+    }
+
+    .btn-outline {
+      background: var(--white);
+      color: var(--emerald);
+      border-color: var(--border);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Hero */
+    .hero { padding: 34px 0 20px; }
+
+    .hero-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 24px;
+      background: linear-gradient(125deg, var(--emerald-dark) 0%, var(--emerald) 62%, #176B45 100%);
+      color: var(--white);
+      padding: 44px 40px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 32px;
+      align-items: center;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.18;
+      pointer-events: none;
+    }
+
+    .hero-content { position: relative; z-index: 2; }
+
+    .arabic-tag {
+      font-family: "Amiri", serif;
+      font-size: 1.55rem;
+      color: #F5D77F;
+      margin-bottom: 6px;
+    }
+
+    .badge-resmi {
+      display: inline-block;
+      background: rgba(245, 215, 127, 0.18);
+      border: 1px solid rgba(245, 215, 127, 0.45);
+      color: #FDEAA8;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.85rem, 3.6vw, 2.8rem);
+      line-height: 1.15;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .hero p { color: #E6F2EC; font-size: 1rem; max-width: 560px; margin-bottom: 22px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    .hero-panel {
+      position: relative;
+      z-index: 2;
+      background: rgba(9, 53, 33, 0.74);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 18px;
+      padding: 22px;
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-panel h3 { font-size: 1rem; color: #F5D77F; margin-bottom: 12px; }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .stat-box { background: rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 12px; }
+    .stat-num { font-size: 1.25rem; font-weight: 800; color: var(--white); }
+    .stat-label { font-size: 0.76rem; color: #CFE3D9; }
+
+    .panel-note {
+      font-size: 0.82rem;
+      color: #E6F2EC;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      padding-top: 12px;
+    }
+
+    /* Sections */
+    section { padding: 48px 0; }
+
+    .section-head {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 30px;
+    }
+
+    .section-head .kicker {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--emerald);
+      margin-bottom: 6px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.5rem, 2.6vw, 2.05rem);
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .section-head p { color: var(--muted); font-size: 0.96rem; }
+
+    /* Profil */
+    .profile-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+    }
+
+    .box-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: 0 4px 16px rgba(16, 32, 39, 0.04);
+    }
+
+    .box-card h3 { font-size: 1.15rem; margin-bottom: 10px; color: var(--emerald-dark); }
+    .box-card p { color: var(--muted); font-size: 0.94rem; margin-bottom: 12px; }
+
+    .checklist { list-style: none; display: grid; gap: 8px; }
+    .checklist li {
+      font-size: 0.92rem;
+      color: var(--ink);
+      padding-left: 24px;
+      position: relative;
+    }
+    .checklist li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--emerald);
+      font-weight: 800;
+    }
+
+    /* Pengurus */
+    .org-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+    }
+
+    .org-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--emerald);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .org-role {
+      display: inline-block;
+      background: var(--gold-soft);
+      color: #7A5A00;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .org-name { font-size: 1.04rem; font-weight: 800; margin-bottom: 4px; }
+    .org-note { font-size: 0.86rem; color: var(--muted); }
+
+    /* Layanan */
+    .cards-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: 0 4px 16px rgba(16, 32, 39, 0.04);
+    }
+
+    .card-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .card h3 { font-size: 1.05rem; margin-bottom: 8px; }
+    .card p { font-size: 0.9rem; color: var(--muted); }
+
+    /* Jadwal & Filter */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .filter-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--emerald);
+      color: var(--white);
+      border-color: var(--emerald);
+    }
+
+    .schedule-list { display: grid; gap: 12px; }
+
+    .schedule-item {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--gold);
+      border-radius: 14px;
+      padding: 18px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .schedule-meta { font-size: 0.8rem; font-weight: 700; color: var(--emerald); }
+    .schedule-title { font-size: 1.05rem; font-weight: 800; margin: 2px 0; }
+    .schedule-desc { font-size: 0.9rem; color: var(--muted); }
+
+    /* Galeri Kegiatan */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+    }
+
+    .gallery-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      cursor: zoom-in;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .gallery-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(16, 32, 39, 0.08);
+    }
+
+    .gallery-card img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      background: var(--emerald-soft);
+      display: block;
+    }
+
+    .gallery-caption { padding: 14px 16px; }
+    .gallery-caption strong { display: block; font-size: 0.96rem; margin-bottom: 3px; }
+    .gallery-caption span { font-size: 0.85rem; color: var(--muted); }
+
+    /* Pendaftaran */
+    .reg-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+
+    .steps-list { list-style: decimal; padding-left: 20px; display: grid; gap: 10px; }
+    .steps-list li { font-size: 0.92rem; color: var(--ink); }
+    .steps-list span { display: block; font-size: 0.85rem; color: var(--muted); }
+
+    /* FAQ */
+    .faq-list { max-width: 840px; margin: 0 auto; display: grid; gap: 10px; }
+
+    details.faq-item {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
+    }
+
+    details.faq-item summary { font-weight: 700; cursor: pointer; list-style: none; }
+    details.faq-item p { margin-top: 10px; color: var(--muted); font-size: 0.92rem; }
+
+    /* Sosmed & Kontak */
+    .sosmed-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .sosmed-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: border-color 0.15s, transform 0.15s;
+    }
+
+    .sosmed-card:hover { border-color: var(--emerald); transform: translateY(-2px); }
+    .sosmed-card strong { color: var(--ink); font-size: 1rem; }
+    .sosmed-card span { color: var(--muted); font-size: 0.84rem; }
+
+    .contact-box {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 28px;
+    }
+
+    .map-frame {
+      width: 100%;
+      height: 220px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-top: 12px;
+      background: var(--emerald-soft);
+    }
+
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 5px; }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-family: inherit;
+      font-size: 0.92rem;
+      background: #FAFBFB;
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 25, 18, 0.84);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 999;
+    }
+
+    .lightbox.active { display: flex; }
+
+    .lightbox-card {
+      background: var(--white);
+      max-width: 820px;
+      width: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .lightbox-card img {
+      width: 100%;
+      max-height: 70vh;
+      object-fit: contain;
+      background: #091912;
+      display: block;
+    }
+
+    .lightbox-caption { padding: 14px 20px; }
+
+    .lightbox-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(0, 0, 0, 0.65);
+      color: var(--white);
+      font-size: 1.3rem;
+      cursor: pointer;
+    }
+
+    footer {
+      background: var(--emerald-dark);
+      color: #DCEAE3;
+      padding: 32px 0;
+      margin-top: 24px;
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: center;
+    }
+
+    @media (max-width: 920px) {
+      .hero-card, .profile-grid, .contact-box { grid-template-columns: 1fr; }
+      .hero-card { padding: 30px 24px; }
+      .menu-toggle { display: inline-flex; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--white);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 16px 20px;
+        border-bottom: 1px solid var(--border);
+      }
+      .nav-links.open { display: flex; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Topbar -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div>
+        <span id="tglMasehi">Memuat tanggal...</span>
+        &nbsp;&bull;&nbsp;
+        <span class="gold" id="tglHijriah">Memuat Hijriah...</span>
+      </div>
+      <div>
+        <span>Sekretariat Palembang</span>
+        &nbsp;&bull;&nbsp;
+        <span class="pill-time" id="jamWib">--:--:-- WIB</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <img
+          src="assets/logo-subulussalam.png"
+          alt="Logo KBIHU Subulussalam Palembang"
+          class="brand-logo"
+          onerror="this.style.display='none'"
+        />
+        <div>
+          <div class="brand-title">KBIHU Subulussalam</div>
+          <div class="brand-sub">Palembang &bull; Bimbingan Haji &amp; Umrah</div>
+        </div>
+      </a>
+
+      <button type="button" class="menu-toggle" onclick="toggleMenu()">Menu</button>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#profil" onclick="closeMenu()">Profil</a>
+        <a href="#pengurus" onclick="closeMenu()">Pengurus</a>
+        <a href="#jadwal" onclick="closeMenu()">Jadwal</a>
+        <a href="#galeri" onclick="closeMenu()">Kegiatan</a>
+        <a href="#pendaftaran" onclick="closeMenu()">Pendaftaran</a>
+        <a href="#kontak" onclick="closeMenu()">Kontak &amp; Sosmed</a>
+        <a href="#form-wa" class="btn btn-primary" onclick="closeMenu()">Daftar WA</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-card">
+        <img
+          src="assets/hero-manasik.jpg"
+          alt="Bimbingan Manasik KBIHU Subulussalam Palembang"
+          class="hero-bg-img"
+          onerror="this.style.display='none'"
+        />
+
+        <div class="hero-content">
+          <div class="arabic-tag" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+          <div class="badge-resmi">Portal Resmi Jemaah &bull; Palembang</div>
+          <h1>Bimbingan Ibadah Haji &amp; Umrah yang Terarah, Tenang, dan Terpercaya</h1>
+          <p>
+            Pusat informasi resmi <strong>KBIHU Subulussalam Palembang</strong> untuk profil lembaga, susunan pengurus,
+            jadwal manasik, dokumentasi kegiatan, info pendaftaran, serta tautan resmi ke seluruh media sosial.
+          </p>
+          <div class="hero-actions">
+            <a href="#pendaftaran" class="btn btn-gold">Info Pendaftaran</a>
+            <a href="#kontak" class="btn btn-ghost">Alamat, Maps &amp; Sosmed</a>
+          </div>
+        </div>
+
+        <aside class="hero-panel">
+          <h3>Ringkasan Layanan</h3>
+          <div class="stats-grid">
+            <div class="stat-box">
+              <div class="stat-num">Teori &amp; Praktik</div>
+              <div class="stat-label">Manasik Terpadu</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num">Karom/Karu</div>
+              <div class="stat-label">Pendampingan Aktif</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num">1 Pintu</div>
+              <div class="stat-label">Info Valid &amp; Update</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num">Palembang</div>
+              <div class="stat-label">Sekretariat Tetap</div>
+            </div>
+          </div>
+          <div class="panel-note">
+            Tautkan URL halaman ini pada bio FB, IG, YouTube, TikTok, dan grup WA jemaah.
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Profil / Tentang KBIHU -->
+  <section id="profil">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">Tentang Lembaga</div>
+        <h2>Profil KBIHU Subulussalam Palembang</h2>
+        <p>Mendampingi calon tamu Allah sejak tahap pembekalan awal, pemberkasan, pelaksanaan ibadah, hingga silaturahmi pasca-kepulangan.</p>
+      </div>
+
+      <div class="profile-grid">
+        <div class="box-card">
+          <h3>Visi &amp; Komitmen Bimbingan</h3>
+          <p>
+            Menjadi kelompok bimbingan ibadah haji dan umrah di Palembang yang menghadirkan pembekalan sesuai tuntunan,
+            komunikasi yang jelas, serta pelayanan yang santun dan tertib bagi seluruh jemaah.
+          </p>
+          <p>
+            Setiap informasi resmi—mulai dari jadwal pertemuan, kelengkapan berkas, hingga pembagian regu—dipusatkan di
+            portal ini agar tidak terjadi simpang siur di media sosial.
+          </p>
+        </div>
+
+        <div class="box-card">
+          <h3>Nilai &amp; Fokus Pelayanan</h3>
+          <ul class="checklist">
+            <li>Materi manasik bertahap: fiqih, doa, adab, dan simulasi lapangan.</li>
+            <li>Pendampingan administratif yang rapi untuk jemaah baru maupun lansia.</li>
+            <li>Koordinasi solid antara pembimbing, Karom, Karu, dan mahram.</li>
+            <li>Wadah pengajian dan silaturahmi alumni setelah kembali ke Palembang.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Susunan Pengurus -->
+  <section id="pengurus">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">Struktur Organisasi</div>
+        <h2>Susunan Pengurus</h2>
+        <p>Sesuaikan nama lengkap dan gelar pengurus sesuai SK/kepengurusan aktif KBIHU Subulussalam Palembang.</p>
+      </div>
+
+      <div class="org-grid">
+        <article class="org-card">
+          <div class="org-role">Ketua / Pimpinan</div>
+          <div class="org-name">[Nama Ketua KBIHU]</div>
+          <div class="org-note">Penanggung jawab umum kebijakan, arah bimbingan, dan kemitraan.</div>
+        </article>
+        <article class="org-card">
+          <div class="org-role">Sekretaris</div>
+          <div class="org-name">[Nama Sekretaris]</div>
+          <div class="org-note">Administrasi jemaah, persuratan, pendataan manifes, dan arsip.</div>
+        </article>
+        <article class="org-card">
+          <div class="org-role">Bendahara</div>
+          <div class="org-name">[Nama Bendahara]</div>
+          <div class="org-note">Pengelolaan keuangan kegiatan, perlengkapan, dan pelaporan.</div>
+        </article>
+        <article class="org-card">
+          <div class="org-role">Bidang Manasik &amp; Pembimbing</div>
+          <div class="org-name">[Nama Koordinator Manasik]</div>
+          <div class="org-note">Penyusunan silabus, pemateri, dan simulasi praktik ibadah.</div>
+        </article>
+        <article class="org-card">
+          <div class="org-role">Koordinator Regu / Karom-Karu</div>
+          <div class="org-name">[Nama Koordinator Lapangan]</div>
+          <div class="org-note">Koordinasi regu, mahram, komunikasi darurat, dan logistik jemaah.</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Layanan -->
+  <section id="layanan">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">Program</div>
+        <h2>Layanan Utama</h2>
+      </div>
+      <div class="cards-4">
+        <article class="card">
+          <div class="card-icon">01</div>
+          <h3>Manasik Teori &amp; Praktik</h3>
+          <p>Pembekalan fiqih ibadah, simulasi thawaf &amp; sa'i, wukuf, serta sesi tanya jawab.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">02</div>
+          <h3>Pendampingan Administrasi</h3>
+          <p>Panduan kelengkapan dokumen, pemeriksaan kesehatan, paspor, dan tahapan keberangkatan.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">03</div>
+          <h3>Koordinasi Regu</h3>
+          <p>Komunikasi terstruktur antar pembimbing, Karom, Karu, dan mahram.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">04</div>
+          <h3>Silaturahmi Alumni</h3>
+          <p>Pengajian lanjutan dan dokumentasi kegiatan jemaah di Palembang.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Jadwal & Pengumuman -->
+  <section id="jadwal">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">Pusat Informasi</div>
+        <h2>Jadwal Manasik &amp; Pengumuman</h2>
+        <p>Saring informasi berdasarkan kategori. Perbarui array <code>jadwalData</code> saat ada jadwal baru.</p>
+      </div>
+
+      <div class="filter-bar">
+        <button type="button" class="filter-btn active" data-filter="semua">Semua</button>
+        <button type="button" class="filter-btn" data-filter="manasik">Manasik</button>
+        <button type="button" class="filter-btn" data-filter="administrasi">Administrasi</button>
+        <button type="button" class="filter-btn" data-filter="keberangkatan">Keberangkatan</button>
+      </div>
+
+      <div class="schedule-list" id="scheduleList"></div>
+    </div>
+  </section>
+
+  <!-- Galeri Kegiatan -->
+  <section id="galeri">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">Dokumentasi</div>
+        <h2>Gambar Kegiatan</h2>
+        <p>Klik gambar untuk memperbesar. Unggah foto asli ke folder <code>assets/</code>.</p>
+      </div>
+
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </div>
+  </section>
+
+  <!-- Info Pendaftaran -->
+  <section id="pendaftaran">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">Bergabung Bersama Kami</div>
+        <h2>Info Pendaftaran &amp; Berkas</h2>
+        <p>Langkah ringkas bagi calon jemaah yang ingin mengikuti bimbingan KBIHU Subulussalam Palembang.</p>
+      </div>
+
+      <div class="reg-grid">
+        <div class="box-card">
+          <h3>Alur Pendaftaran</h3>
+          <ol class="steps-list">
+            <li>Hubungi Admin Sekretariat <span>Konfirmasi kuota, jadwal pertemuan terdekat, dan biaya bimbingan (bila ada).</span></li>
+            <li>Penyerahan / Verifikasi Berkas <span>Lengkapi fotokopi identitas dan data pendukung sesuai arahan pengurus.</span></li>
+            <li>Masuk Grup &amp; Buku Panduan <span>Dapatkan jadwal manasik, tata tertib, serta penempatan kelompok.</span></li>
+            <li>Mengikuti Manasik Rutin <span>Hadir pada sesi teori dan praktik lapangan sampai masa keberangkatan.</span></li>
+          </ol>
+        </div>
+
+        <div class="box-card">
+          <h3>Berkas yang Umumnya Disiapkan</h3>
+          <ul class="checklist">
+            <li>Fotokopi KTP &amp; Kartu Keluarga (KK).</li>
+            <li>Fotokopi Paspor / bukti porsi (jika sudah tersedia).</li>
+            <li>Pas foto terbaru sesuai ketentuan panitia/bimbingan.</li>
+            <li>Nomor WhatsApp aktif jemaah &amp; kontak darurat keluarga.</li>
+          </ul>
+          <div style="margin-top: 18px;">
+            <a href="#form-wa" class="btn btn-gold">Konsultasi Pendaftaran via WA</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">Tanya Jawab</div>
+        <h2>Pertanyaan Umum</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Apakah info di media sosial selalu sama dengan di website?</summary>
+          <p>Ya. Website ini menjadi rujukan utama agar pengumuman jadwal, berkas, dan kontak tidak terpecah.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Bolehkah keluarga mendampingi jemaah lansia saat mendaftar?</summary>
+          <p>Boleh. Keluarga atau mahram dapat mendampingi saat konsultasi maupun sesi tertentu sesuai arahan pembimbing.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sosmed, Maps, Alamat & Form WA -->
+  <section id="kontak">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">Kanal Resmi &amp; Lokasi</div>
+        <h2>Media Sosial, Maps &amp; Kontak Sekretariat</h2>
+        <p>Ganti <code>URL_RESMI</code>, nomor WA/telepon, dan alamat sekretariat sebelum dibagikan ke publik.</p>
+      </div>
+
+      <div class="sosmed-grid">
+        <a class="sosmed-card" href="https://www.facebook.com/URL_RESMI" target="_blank" rel="noopener">
+          <strong>Facebook</strong>
+          <span>Arsip pengumuman &amp; album jemaah</span>
+        </a>
+        <a class="sosmed-card" href="https://instagram.com/URL_RESMI" target="_blank" rel="noopener">
+          <strong>Instagram</strong>
+          <span>Foto kegiatan &amp; informasi singkat</span>
+        </a>
+        <a class="sosmed-card" href="https://www.youtube.com/@URL_RESMI" target="_blank" rel="noopener">
+          <strong>YouTube</strong>
+          <span>Kajian, manasik &amp; dokumentasi video</span>
+        </a>
+        <a class="sosmed-card" id="mapsLink" href="https://maps.google.com/?q=KBIHU+Subulussalam+Palembang" target="_blank" rel="noopener">
+          <strong>Google Maps</strong>
+          <span>Buka lokasi sekretariat di peta</span>
+        </a>
+      </div>
+
+      <div class="contact-box">
+        <div>
+          <h3 style="margin-bottom: 10px;">Alamat &amp; Nomor Admin</h3>
+          <p style="color: var(--muted); margin-bottom: 10px;" id="alamatDisplay">
+            [Isi alamat lengkap sekretariat], Kota Palembang, Sumatera Selatan.
+          </p>
+          <p style="margin-bottom: 6px;"><strong>WhatsApp Admin:</strong> <a id="waLinkText" href="#">-</a></p>
+          <p style="margin-bottom: 6px;"><strong>Telp / Sekretariat:</strong> <span id="telpDisplay">-</span></p>
+          <p style="margin-bottom: 12px;"><strong>Jam Layanan:</strong> Senin–Sabtu, 08.00–15.00 WIB</p>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+            <a id="waDirectBtn" href="#" target="_blank" rel="noopener" class="btn btn-primary">Chat WhatsApp</a>
+            <a id="mapsBtn" href="https://maps.google.com/?q=KBIHU+Subulussalam+Palembang" target="_blank" rel="noopener" class="btn btn-outline">Petunjuk Maps</a>
+          </div>
+
+          <!-- Ganti src iframe dengan embed Maps resmi lokasi sekretariat -->
+          <iframe
+            class="map-frame"
+            title="Peta Lokasi KBIHU Subulussalam Palembang"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=104.70%2C-3.03%2C104.82%2C-2.93&amp;layer=mapnik"
+            loading="lazy"
+          ></iframe>
+        </div>
+
+        <form id="form-wa" onsubmit="kirimWa(event)">
+          <h3 style="margin-bottom: 12px;">Kirim Pertanyaan / Pendaftaran</h3>
+          <div class="form-group">
+            <label for="nama">Nama Jemaah</label>
+            <input id="nama" type="text" required placeholder="Contoh: Ahmad Fauzi" />
+          </div>
+          <div class="form-group">
+            <label for="noHp">No. HP / WA Aktif</label>
+            <input id="noHp" type="tel" placeholder="Contoh: 0812xxxxxxxx" />
+          </div>
+          <div class="form-group">
+            <label for="topik">Keperluan</label>
+            <select id="topik">
+              <option value="Pendaftaran Bimbingan">Pendaftaran Bimbingan</option>
+              <option value="Jadwal Manasik">Jadwal Manasik</option>
+              <option value="Kelengkapan Dokumen">Kelengkapan Dokumen</option>
+              <option value="Koordinasi Regu / Rombongan">Koordinasi Regu / Rombongan</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="pesan">Pesan Singkat</label>
+            <textarea id="pesan" rows="3" placeholder="Tuliskan pertanyaan, domisili di Palembang, atau nomor kelompok..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-gold" style="width: 100%;">Kirim via WhatsApp Admin</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-inner">
+      <div><strong>KBIHU Subulussalam Palembang</strong> &mdash; Portal Informasi Resmi Jemaah</div>
+      <div>&copy; <span id="tahunNow">2026</span> KBIHU Subulussalam Palembang.</div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Galeri -->
+  <div class="lightbox" id="lightbox" onclick="tutupLightbox(event)">
+    <div class="lightbox-card">
+      <button type="button" class="lightbox-close" onclick="tutupLightbox(null)">&times;</button>
+      <img id="lightboxImg" src="" alt="" />
+      <div class="lightbox-caption">
+        <strong id="lightboxTitle"></strong>
+        <span id="lightboxDesc" style="display:block;color:var(--muted);font-size:0.88rem;"></span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Konfigurasi utama sebelum publish
+    const WA_NUMBER = '6280000000000'; // tanpa '+'
+    const WA_DISPLAY = '+62 8XX-XXXX-XXXX';
+    const TELP_DISPLAY = '(0711) XXX-XXX';
+
+    const jadwalData = [
+      {
+        kategori: 'manasik',
+        label: 'Manasik',
+        tanggal: 'Update Berkala',
+        judul: 'Pertemuan Manasik & Pembekalan Ibadah',
+        deskripsi: 'Materi rukun, wajib, dan adab perjalanan. Perlengkapan yang dibawa diinformasikan di grup resmi.',
+        cta: 'Tanya Jadwal'
+      },
+      {
+        kategori: 'administrasi',
+        label: 'Administrasi',
+        tanggal: 'Tahap Pemberkasan',
+        judul: 'Verifikasi Dokumen & Data Jemaah',
+        deskripsi: 'Pastikan ejaan nama, paspor, dan kontak darurat sesuai dengan data resmi.',
+        cta: 'Cek Berkas'
+      },
+      {
+        kategori: 'keberangkatan',
+        label: 'Keberangkatan',
+        tanggal: 'Menjelang Musim',
+        judul: 'Pembagian Regu, Koper & Briefing Akhir',
+        deskripsi: 'Koordinasi pembimbing, Karom, Karu, dan penempelan identitas barang jemaah.',
+        cta: 'Info Briefing'
+      }
+    ];
+
+    const galeriData = [
+      { src: 'assets/kegiatan-1.jpg', judul: 'Pembukaan & Pembekalan Manasik', ket: 'Sesi awal bersama pengurus dan pembimbing.' },
+      { src: 'assets/kegiatan-2.jpg', judul: 'Materi Fiqih Haji & Umrah', ket: 'Pembahasan rukun, wajib, dan sunnah ibadah.' },
+      { src: 'assets/kegiatan-3.jpg', judul: 'Simulasi Praktik Lapangan', ket: 'Latihan alur pergerakan regu dan rombongan.' },
+      { src: 'assets/kegiatan-4.jpg', judul: 'Koordinasi Karom, Karu & Mahram', ket: 'Penyamaan alur komunikasi jemaah.' },
+      { src: 'assets/kegiatan-5.jpg', judul: 'Pemeriksaan & Pendampingan Berkas', ket: 'Verifikasi administrasi di sekretariat.' },
+      { src: 'assets/kegiatan-6.jpg', judul: 'Silaturahmi & Doa Bersama', ket: 'Pengajian dan doa untuk kelancaran ibadah.' }
+    ];
+
+    function renderJadwal(filter = 'semua') {
+      const wrap = document.getElementById('scheduleList');
+      const items = filter === 'semua'
+        ? jadwalData
+        : jadwalData.filter((d) => d.kategori === filter);
+
+      wrap.innerHTML = items.map((d) => `
+        <div class="schedule-item">
+          <div>
+            <div class="schedule-meta">${d.label} &bull; ${d.tanggal}</div>
+            <div class="schedule-title">${d.judul}</div>
+            <div class="schedule-desc">${d.deskripsi}</div>
+          </div>
+          <a href="#form-wa" class="btn btn-primary" onclick="pilihTopik('${d.judul}')">${d.cta}</a>
+        </div>
+      `).join('');
+    }
+
+    function renderGaleri() {
+      const grid = document.getElementById('galleryGrid');
+      grid.innerHTML = galeriData.map((g, i) => `
+        <article class="gallery-card" onclick="bukaLightbox(${i})">
+          <img src="${g.src}" alt="${g.judul}" onerror="this.src='assets/hero-manasik.jpg'" />
+          <div class="gallery-caption">
+            <strong>${g.judul}</strong>
+            <span>${g.ket}</span>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function bukaLightbox(index) {
+      const item = galeriData[index];
+      if (!item) return;
+      document.getElementById('lightboxImg').src = item.src;
+      document.getElementById('lightboxTitle').textContent = item.judul;
+      document.getElementById('lightboxDesc').textContent = item.ket;
+      document.getElementById('lightbox').classList.add('active');
+    }
+
+    function tutupLightbox(e) {
+      if (!e || e.target.id === 'lightbox') {
+        document.getElementById('lightbox').classList.remove('active');
+      }
+    }
+
+    function pilihTopik(judul) {
+      const select = document.getElementById('topik');
+      const pesan = document.getElementById('pesan');
+      if (judul.toLowerCase().includes('manasik')) select.value = 'Jadwal Manasik';
+      if (judul.toLowerCase().includes('dokumen')) select.value = 'Kelengkapan Dokumen';
+      if (judul.toLowerCase().includes('regu')) select.value = 'Koordinasi Regu / Rombongan';
+      if (pesan && !pesan.value) {
+        pesan.value = `Assalamu'alaikum Admin, saya ingin menanyakan info: ${judul}.`;
+      }
+    }
+
+    document.querySelectorAll('.filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderJadwal(btn.dataset.filter);
+      });
+    });
+
+    function kirimWa(e) {
+      e.preventDefault();
+      const nama = document.getElementById('nama').value.trim();
+      const noHp = document.getElementById('noHp').value.trim();
+      const topik = document.getElementById('topik').value;
+      const pesan = document.getElementById('pesan').value.trim();
+      const teks = encodeURIComponent(
+        `Assalamu'alaikum Admin KBIHU Subulussalam Palembang.\nNama: ${nama}\nNo. HP: ${noHp || '-'}\nKeperluan: ${topik}\nPesan: ${pesan || '-'}`
+      );
+      window.open(`https://wa.me/${WA_NUMBER}?text=${teks}`, '_blank', 'noopener');
+    }
+
+    function toggleMenu() { document.getElementById('navLinks').classList.toggle('open'); }
+    function closeMenu() { document.getElementById('navLinks').classList.remove('open'); }
+
+    function updateWaktu() {
+      const now = new Date();
+      document.getElementById('tahunNow').textContent = now.getFullYear();
+
+      document.getElementById('tglMasehi').textContent = now.toLocaleDateString('id-ID', {
+        timeZone: 'Asia/Jakarta',
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      });
+
+      try {
+        const hijri = new Intl.DateTimeFormat('id-ID-u-ca-islamic-umalqura', {
+          timeZone: 'Asia/Jakarta',
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric'
+        }).format(now).replace(/\s*H(?:\s*H)?$/gi, '').trim();
+        document.getElementById('tglHijriah').textContent = `${hijri} H`;
+      } catch (_) {
+        document.getElementById('tglHijriah').textContent = 'Kalender Hijriah';
+      }
+
+      const jam = new Intl.DateTimeFormat('id-ID', {
+        timeZone: 'Asia/Jakarta',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false
+      }).format(now).replace(/\./g, ':');
+      document.getElementById('jamWib').textContent = `${jam} WIB`;
+    }
+
+    const waUrl = `https://wa.me/${WA_NUMBER}`;
+    document.getElementById('waDirectBtn').href = waUrl;
+    document.getElementById('waLinkText').href = waUrl;
+    document.getElementById('waLinkText').textContent = WA_DISPLAY;
+    document.getElementById('telpDisplay').textContent = TELP_DISPLAY;
+
+    renderJadwal();
+    renderGaleri();
+    updateWaktu();
+    setInterval(updateWaktu, 1000);
+  </script>
+</body>
+</html>
